@@ -1,0 +1,102 @@
+{
+  "observedOn": "2026-12-09",
+  "target": {
+    "archive": "ytv-player-pro.xapk",
+    "archiveSha256": "3eb4fe995c55cd9e4d9fcbc15f29d4bd8589eb1a370301ebef4557521b331f2d",
+    "baseApkSha256": "f3301529f6147a703317ecf32c744585f94bee6775300e497f2d95ecdcef0a34",
+    "package": "com.ytv.pronew",
+    "versionName": "15.0",
+    "versionCode": 18,
+    "nativeLibrarySha256": "33172e7f106f1278fca96e5d8057395a6957a673a840a0c8c1f8219a511a2a86"
+  },
+  "staticFindings": {
+    "handoff": "YATV configuration player.type 2 selects the configured external splash activity with id (long) and type (int). The player forwards the intent to PlayerActivity.",
+    "intentTypes": { "1": "channel/{id}", "2": "event/{id}", "3": "direct intent URI and optional ua" },
+    "apiTemplate": "http://def.yacinelive.com/api/",
+    "firebaseProject": "ycntv-7a08e",
+    "firebaseAppId": "1:692330584196:android:df021404468b881f04cad1",
+    "firebaseEntry": "defaults",
+    "configEndpoint": "config/player",
+    "successfulResponseDecoder": "C.dec(body, response header t); missing t falls back to the first ten timestamp characters",
+    "urlType2": "Append C.wma(player.wmp, player.ip, player.wmv, GMT timestamp) to the response URL; timestamp format M/d/y h:mm:ss a with Locale.US",
+    "urlType3": "Pass supplied URL unchanged to playback preparation and use supplied headers/User-Agent",
+    "urlType4": "YouTube route",
+    "urlType5": "WebActivity route",
+    "urlType6": "Load URL$$match in WebView, detect a matching media request, pass its URL and request headers to preparation as url_type 1, then stop and destroy the WebView"
+  },
+  "protocolComparison": {
+    "recordedAt": "2026-12-09T11:42:15.598Z",
+    "method": "Node fetch using player Firebase identity and OkHttp-style User-Agent; static code did not execute on Android",
+    "hostname": "def90.ycnapi.com",
+    "results": [
+      { "path": "/api/config/player", "httpStatus": 200, "httpsStatus": 200, "successfulBodiesDecoded": true },
+      { "path": "/api/channel/1424", "httpStatus": 200, "httpsStatus": 403, "successfulBodiesDecoded": true },
+      { "path": "/api/event/2863227528", "httpStatus": 200, "httpsStatus": 403, "successfulBodiesDecoded": true }
+    ],
+    "blockedBodyTitle": "Attention Required! | Cloudflare",
+    "rawSummary": "/tmp/opencode/ytv-player-pro-inspection/live-97cf20c8-summary.json",
+    "rawSummarySha256": "c3d26b4432486dbe0b78ef68624e6c0f47c15673704bd509f4d0a903c2838fe1"
+  },
+  "userEventCheck": {
+    "recordedAt": "2026-12-09T11:54:44.563Z",
+    "method": "Node client using default YATV Firebase identity and default client headers; HTTP player template",
+    "url": "http://def90.ycnapi.com/api/event/2863227537",
+    "status": 200,
+    "cloudflareRayId": "a673d11b5c20f4e3-IAD",
+    "decodedWithExistingClient": true,
+    "streamCount": 3,
+    "streamNames": ["HD", "SD", "Low"],
+    "urlTypes": [3],
+    "mediaHost": "dev4.cdntervex.cfd",
+    "mediaUrlQueryNames": ["t", "e"],
+    "streamHeaderNames": ["Referer", "User-Agent"],
+    "drmPresent": false,
+    "nativeUrlSuffixRequiredForTheseStreams": false,
+    "signedUrlsOmitted": true
+  },
+  "finalBackendCheck": {
+    "recordedAt": "2026-12-09T12:11:25.004Z",
+    "method": "Loopback createAppServer with default YatvClient and real upstream requests",
+    "results": [
+      { "localPath": "/api/events", "upstreamUrl": "https://def90.ycnapi.com/api/events", "status": 200, "itemCount": 16, "cloudflareRayId": "a673e9856c398b02-IAD" },
+      { "localPath": "/api/channel/1424", "upstreamUrl": "http://def90.ycnapi.com/api/channel/1424", "status": 200, "itemCount": 1, "cloudflareRayId": "a673e986ec728555-IAD" },
+      { "localPath": "/api/event/2863227537", "upstreamUrl": "http://def90.ycnapi.com/api/event/2863227537", "status": 200, "itemCount": 3, "cloudflareRayId": "a673e9888f598555-IAD" }
+    ],
+    "rawSummary": "/tmp/opencode/ytv-player-pro-inspection/backend-validation.json",
+    "rawSummarySha256": "180bd467519d9f12c17c2efd544de511f47db5b61b236eda09644ef567c9e470"
+  },
+  "implementation": {
+    "defaultAppScheme": "https",
+    "defaultPlayerScheme": "http",
+    "playerPaths": ["channel/{id}", "event/{id}", "config/player"],
+    "firebaseLookupBeforeEveryApiRequest": true,
+    "explicitBaseUrlControlsBothSchemes": true,
+    "standaloneCommand": "node check-stream.mjs event 2863227537",
+    "testsPassed": 17
+  },
+  "evidence": {
+    "bundlePath": "/tmp/opencode/ytv-player-pro-analysis-evidence.json",
+    "bundleSha256": "51fc90f0edbc2b93f00b384ebfe28a0d66540e5f17acde2dd35ad03bdedc34ec",
+    "recordCount": 37,
+    "ids": {
+      "playerPackage": "ev_e2fcfaa904188c07a8f81cad5fbc13a053d21b797b5a8fdbb12509e9c3415941",
+      "yatvHandoff": "ev_12e478d5948ac5ec474038a9f2bc1739615edd713ee36806ff3f2c7e020f1c14",
+      "playerIntent": "ev_c105aee96cfea5ff87287b096bc53195c0cc083cc91cedc43b11e8659c028e6a",
+      "playerPreparation": "ev_5914388c84159a88a606e86c24df1d0f8be31b483957398d7a992d4155f44346",
+      "urlModeRouting": "ev_d43fa6824b1d7c3a4d524eb12902c401d0690512a03fc26a7dd1ca3c593a68a5",
+      "hostInterceptor": "ev_21a3949c23502587549fe17788a0b7829462f4d2b43ad78770137cd0a99b162b",
+      "responseInterceptor": "ev_75590c7cf4c6ac9e11913de04a7d5ef0da25017c3a6288e6bd1dffd100c7e1ed",
+      "playerConfigEndpoint": "ev_1dae98bea2086ae7c196fd9a20437605c62afd557196c3b77c1e0ce616b2063f",
+      "webViewMediaHandoff": "ev_ccf19cb2088bee37110ce3c2940edffc76195ba2bc1d55d226d349b88462e772",
+      "urlConcatenation": "ev_82b1a5e214cfbba864e68c589a2e1e82dd30fa075f8aec5dca38585763306cf3"
+    }
+  },
+  "limitations": [
+    "The external player APK was inspected statically and was not executed in this investigation.",
+    "No HLS manifest/segment fetch or successful video playback was verified; signed response URLs and headers alone do not establish playback.",
+    "The specific Cloudflare rule remains unknown. HTTP events returned 403 in one control probe; HTTPS schedules and HTTP details succeeded in the final check.",
+    "The native C.wma implementation remains unresolved because a native decompiler provider was unavailable. The tested url_type 3 streams do not invoke it.",
+    "Live response decoding verifies compatibility for the recorded bodies; it does not establish identical native libraries or every possible decoder input.",
+    "The browser player does not currently forward per-stream request headers or override the browser User-Agent."
+  ]
+}

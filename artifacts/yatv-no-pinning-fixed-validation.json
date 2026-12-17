@@ -1,0 +1,62 @@
+{
+  "apk": "yatv-no-pinning-fixed.apk",
+  "sha256": "f56f9b159d9686797fd7ea4c2b8b44baae713f463fff5fc0a8b445e72dd7831e",
+  "verifiedAtUtc": "2026-12-09T11:19:14.165774+00:00",
+  "originalFailure": {
+    "exception": "Resources$NotFoundException",
+    "missingFile": "res/drawable/abc_vector_test.xml",
+    "missingReferencedResources": 919,
+    "reproducedInEmulator": true
+  },
+  "staticVerification": {
+    "unchangedNativeAndAssetFiles": 8,
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex"
+    ],
+    "referencedResourceFiles": 1030,
+    "missingResourceFiles": 0,
+    "preservedResourceIdentifiers": 5261,
+    "unchangedOriginalResourceFiles": 1029,
+    "unchangedOriginalResourceValuesAndConfigurations": 5261
+  },
+  "runtimeVerification": {
+    "platform": "Android 10 / API 29 / x86_64",
+    "serial": "emulator-5582",
+    "avdMode": "read-only, no snapshots saved",
+    "updatedBrokenCaptureBuild": true,
+    "installation": {
+      "start": "2026-12-09T11:15:12.672611+00:00",
+      "end": "2026-12-09T11:16:19.623404+00:00",
+      "returncode": 0,
+      "stdout": "Performing Push Install\nSuccess\n",
+      "stderr": "/data/home/zuh/Coding/yatv/artifacts/yatv-no-pinning-fixed.apk: 1 file pushed, 0 skipped. 43.3 MB/s (8816077 bytes in 0.194s)\n"
+    },
+    "coldLaunch": {
+      "operation": "launch",
+      "start": "2026-12-09T11:16:44.216753+00:00",
+      "end": "2026-12-09T11:16:53.897038+00:00",
+      "returncode": 0,
+      "stdout": "Starting: Intent { cmp=ver3.ycntivi.off/dev.google.yacinetv.ui.splash.SplashActivity }\nStatus: ok\nLaunchState: COLD\nActivity: ver3.ycntivi.off/dev.google.yacinetv.ui.splash.SplashActivity\nTotalTime: 8586\nWaitTime: 8620\nComplete\n",
+      "stderr": ""
+    },
+    "resumedActivity": "dev.google.yacinetv.ui.main.MainActivity",
+    "runningPid": 3635,
+    "crashBufferEmpty": true
+  },
+  "certificatePinCheck": "D9.f.a(String, i9.a) returns immediately",
+  "certificateTrust": [
+    "system",
+    "user"
+  ],
+  "evidence": {
+    "signatureParentEvidenceId": "ev_de6a90cece55a53a55267641211f948bea9717cffaf40b170df4fa99b7698891",
+    "localEvidenceDirectory": "/tmp/opencode/yatv-no-pinning"
+  },
+  "limitations": [
+    "No HTTPS proxy capture performed for this signed build",
+    "No physical-device run",
+    "Emulator-installed APK hash and screenshot attempts timed out; neither is claimed",
+    "Playback and Cloudflare detail-endpoint blocking are outside this launch verification"
+  ]
+}

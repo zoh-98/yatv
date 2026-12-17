@@ -1,0 +1,63 @@
+{
+  "observedOn": "2026-12-09",
+  "target": {
+    "apk": "yatv.apk",
+    "sha256": "0cbc222443477b45edbfd4d15033868d910d3758cae38c22204771677ec2de1b",
+    "package": "ver3.ycntivi.off",
+    "versionName": "3.1",
+    "versionCode": 4
+  },
+  "runtime": {
+    "platform": "Android 10, API 29, x86_64 emulator",
+    "method": "Diagnostic copy with logging at existing app request, response, decryption, and player call sites",
+    "firebaseHost": "def90.ycnapi.com",
+    "diagnosticApkSha256": "0db71c773da88f7bc8940a97b758dfb63fbc63272afdd50b7a52ef507de531e9"
+  },
+  "observedChannelRequest": {
+    "method": "GET",
+    "url": "https://def90.ycnapi.com/api/channel/1424",
+    "headers": {
+      "Accept": "application/json",
+      "Host": "def90.ycnapi.com",
+      "Connection": "Keep-Alive",
+      "Accept-Encoding": "gzip",
+      "User-Agent": "okhttp/4.12.0"
+    },
+    "headerObservationScope": "OkHttp request object immediately before network execution; not packet-level headers"
+  },
+  "androidResults": [
+    { "path": "/api/config?code=", "status": 200, "nativeDecryption": "JSON" },
+    { "path": "/api/categories", "status": 200, "nativeDecryption": "JSON" },
+    { "path": "/api/channel/1424", "status": 403, "server": "cloudflare", "bodyTitle": "Attention Required! | Cloudflare" },
+    { "path": "/api/event/2863227528", "status": 403, "server": "cloudflare", "bodyTitle": "Attention Required! | Cloudflare" }
+  ],
+  "nodeResultsWithCapturedAppHeaders": [
+    { "path": "/api/events", "status": 200 },
+    { "path": "/api/channel/1424", "status": 403, "cloudflareRayId": "a671f33e2cea87ac-IAD" },
+    { "path": "/api/event/2863227528", "status": 403, "cloudflareRayId": "a671f33e8d3987ac-IAD" }
+  ],
+  "decoderVerification": [
+    { "path": "/api/config?code=", "encryptedCharacters": 2376, "decryptedCharacters": 1639, "nodeMatchesNativeOutput": true },
+    { "path": "/api/categories", "encryptedCharacters": 1096, "decryptedCharacters": 820, "nodeMatchesNativeOutput": true }
+  ],
+  "capture": {
+    "path": "/tmp/opencode/yatv-runtime/android-capture.jsonl",
+    "sha256": "d3558599d151fe3d845df93ca5ae625545e83f9d609c1ebd1ef2ab1c587d6264",
+    "recordCount": 136,
+    "playerSelectionCount": 0,
+    "playerMediaSourceInputCount": 0,
+    "workingStreamCaptured": false
+  },
+  "conclusion": "The Android app also receives Cloudflare 403 on both tested detail endpoints from this host. Copying the captured headers does not resolve the Node block. The decoder matches the app on the two captured successful responses.",
+  "unresolved": [
+    "The specific Cloudflare rule responsible for the block",
+    "Why the user's phone succeeds while this host's Android emulator and Node requests fail",
+    "A decrypted detail payload and final working playback URL"
+  ],
+  "limitations": [
+    "Execution used an instrumented APK copy; Frida attachment to the unmodified process timed out.",
+    "Request objects do not prove packet-level HTTP or TLS equivalence.",
+    "The guest clock drifts under software instruction counting; use server Date headers for timing comparisons.",
+    "No successful video playback was observed."
+  ]
+}

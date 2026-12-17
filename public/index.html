@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111210">
+  <meta name="description" content="Your front row to live sport. Explore the match schedule, find your channels, and build your own YATV lineup.">
+  <title>YATV — Your front row</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8 22h8m-4-4v4m-4-21 4 4 4-4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.4 4.6a5.5 5.5 0 0 0-7.8 0L12 5.2l-.6-.6a5.5 5.5 0 0 0-7.8 7.8L12 21l8.4-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m-4.5-4A8 8 0 0 1 18 5l2 2M4 17l2 2a8 8 0 0 0 13.5-3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18m-13 4h1m6 0h1m-8 3h1"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 18v3m5-8v8m5-13v13m5-19v19"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 5 4-2 6H9l-2-6zm0-4v4m8 0-3 4m4 7-3-1M4 8l3 3m-2 8 4-2m3 4v-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="YATV home"><img src="/favicon.svg" alt="" width="37" height="37"><span>YA<span class="brand-light">TV</span><small>LIVE THE GAME.</small></span></a>
+    <p class="nav-caption">YOUR PLAYBOOK</p>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="home" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span>Overview</span><span class="nav-active-dot"></span></button>
+      <button class="nav-item" data-view="channels"><svg class="icon"><use href="#i-tv"/></svg><span>Live TV</span><span class="nav-tag">HD</span></button>
+      <button class="nav-item" data-view="favorites"><svg class="icon"><use href="#i-heart"/></svg><span>My lineup</span><span class="nav-count" id="favorite-count">0</span></button>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-note"><span class="tiny-label">MADE FOR MATCHDAY</span><h3>Different teams.<br>Same obsession.</h3><div class="note-ball" aria-hidden="true"><svg><use href="#i-ball"/></svg></div><p>Wherever the game goes,<br>you’re in the front row.</p></div>
+    <div class="sidebar-footer"><span class="connection-dot"></span>THE GAME IS ALWAYS ON.<span class="version">YATV / 01</span></div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="breadcrumb">Discover <span>/</span> <strong id="breadcrumb-view">Overview</strong></div>
+      <form id="search-form" role="search" class="search-form"><svg class="icon"><use href="#i-search"/></svg><input id="search-input" type="search" aria-label="Search channels" placeholder="Search for a channel…" maxlength="200" autocomplete="off"><kbd>↵</kbd></form>
+      <span class="profile-icon" title="Your personal lineup">Y<span class="profile-dot"></span></span>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="page-intro"><div><div class="eyebrow"><span class="mini-line"></span>YOUR DAILY DOSE OF SPORT</div><h1 id="page-heading">Welcome to your front row<span>.</span></h1><p id="page-description">Big moments. Your favorite channels. All in one place.</p></div><div class="today"><svg class="icon"><use href="#i-calendar"/></svg><span id="today-label"></span></div></div>
+
+      <section class="hero" id="hero" aria-label="Matchday highlight">
+        <img class="hero-art" src="/stadium.svg" alt="" aria-hidden="true">
+        <div class="hero-shade"></div><div class="hero-text"><div class="hero-label"><span></span>EVERY GAME. EVERY EMOTION.</div><h2>The best seat<br>is <em>yours.</em></h2><p>From the first whistle to the final moment.<br>Stay close to the sport you love.</p><button class="button button-lime" data-view="channels">Explore live TV <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <div class="hero-bottom"><span><svg class="icon"><use href="#i-signal"/></svg> A WORLD OF SPORT, ONE PLACE</span><span class="hero-page">01 <i>/</i> MATCHDAY</span></div>
+        <div class="featured-match" id="featured-match"><div class="skeleton featured-skeleton"></div></div>
+      </section>
+
+      <section class="home-layout" id="home-view">
+        <div class="match-section"><div class="section-title"><div><div class="eyebrow subtle">DON’T MISS A MOMENT</div><h2>Match center <span class="section-count" id="event-count">—</span></h2></div><button class="icon-button refresh-button" id="refresh-events" aria-label="Refresh matches" title="Refresh matches"><svg class="icon"><use href="#i-refresh"/></svg></button></div>
+          <div class="match-controls"><div class="filter-tabs" id="event-filters" role="group" aria-label="Filter matches"><button class="filter-tab active" data-filter="all" aria-pressed="true">All matches</button><button class="filter-tab" data-filter="live" aria-pressed="false"><span class="live-dot"></span>Live</button><button class="filter-tab" data-filter="upcoming" aria-pressed="false">Upcoming</button><button class="filter-tab" data-filter="finished" aria-pressed="false">Finished</button></div><span class="timezone" id="timezone-label"></span></div>
+          <div class="events-grid" id="events-grid" aria-live="polite" aria-busy="true"></div>
+          <div class="section-footnote"><span class="connection-dot"></span><span id="updated-label">Getting the latest schedule…</span><span>Times in your timezone</span></div>
+        </div>
+        <aside class="lineup-section"><div class="section-title"><div><div class="eyebrow subtle">TUNE IN</div><h2>On your radar</h2></div><span class="small-tag">TV</span></div><p class="section-description">Your next favorite channel is right here.</p><div id="recommended-channels" aria-live="polite"></div><button class="browse-all" data-view="channels">Browse all channels <svg class="icon"><use href="#i-arrow"/></svg></button><div class="lineup-promo"><span class="promo-icon"><svg class="icon"><use href="#i-heart"/></svg></span><h3>Your channels.<br>Your call.</h3><p>Tap the heart on a channel to<br>make it part of your lineup.</p><button data-view="favorites">Build my lineup <svg class="icon"><use href="#i-up-right"/></svg></button></div></aside>
+      </section>
+
+      <section class="channels-view" id="channels-view" hidden><div class="section-title"><div><div class="eyebrow subtle" id="channel-eyebrow">FIND YOUR FREQUENCY</div><h2 id="channel-heading">Live TV <span class="section-count" id="channel-count">—</span></h2></div><button class="icon-button" id="refresh-channels" aria-label="Refresh channels"><svg class="icon"><use href="#i-refresh"/></svg></button></div><div class="category-tabs" id="category-tabs" aria-label="Channel categories"></div><div class="category-path" id="category-path" aria-label="Category location" hidden></div><div id="subcategory-grid" class="subcategory-grid" aria-live="polite" hidden></div><div id="channel-grid" class="channel-grid" aria-live="polite"></div><button class="button load-more" id="load-more" hidden>Show more channels <svg class="icon"><use href="#i-arrow"/></svg></button></section>
+
+      <footer class="page-footer"><a href="/" class="footer-brand">YATV<span>LIVE THE GAME.</span></a><p>A little closer to the action.</p><span class="footer-status"><span class="connection-dot"></span>Built for the fans.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="player-dialog" class="player-dialog" aria-labelledby="player-title"><div class="dialog-header"><span class="eyebrow">YOUR FRONT ROW</span><button class="icon-button" id="close-player" aria-label="Close player"><svg class="icon"><use href="#i-close"/></svg></button></div><h2 id="player-title"></h2><div id="player-metadata"></div><div id="player-content" aria-live="polite"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
